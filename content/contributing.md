@@ -173,7 +173,7 @@ If you are a member of the triage team and no longer want to be part of it, plea
 
 ### Maintainers
 
-See the [MAINTAINERS file](https://github.com/guacsec/guac/blob/main/MAINTAINERS) for a list of current maintainers.
+See the [MAINTAINERS.guac file](https://github.com/guacsec/governance/blob/main/MAINTAINERS.guac) for a list of current maintainers.
 
 ### Triage team list
 
