@@ -4,6 +4,9 @@
     {{ partial "meta.html" . }}
     <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
     {{ partial "css.html" . }}
+    {{ with .OutputFormats.Get "rss" -}}
+      {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink (printf "%s - %s" site.Title $.Title) | safeHTML }}
+    {{ end }}
   </head>
   <body>
     <!-- Preloader -->
@@ -19,7 +22,11 @@
         <div class="columns">
           <div class="column is-centered-tablet-portrait">
 
-            <h1 class="title section-title">{{ .Title }} posts</h1>
+            <h1 class="title section-title">{{ .Title }} posts
+            {{ with .OutputFormats.Get "rss" -}}
+            <a href="{{ .Permalink }}" title="RSS feed for {{ $.Title }}"><span class="icon"><i class="fa fa-rss"></i></span></a>
+            {{ end }}
+            </h1>
               {{ .Content }}
               {{ range .Pages }}
                 <p>{{ .Date.Format .Site.Params.date_format }} — <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
